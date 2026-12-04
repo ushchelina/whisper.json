@@ -31,7 +31,7 @@ def main(options):
 
     for name, lang in task["files"]:
         json_file = os.path.join(task["json"], os.path.splitext(name)[0] + '.json')
-        mp3_file = os.path.join(task["mp3"], name)
+        mp3_file = os.path.join(task["mp3"], os.path.splitext(name)[0] + '.mp3')
         print("{}: {} -> {}...".format(lang, mp3_file, json_file))
         json_data = decode(whisper_model, mp3_file, lang)
         with open(json_file, "wt", encoding="utf8") as out:
