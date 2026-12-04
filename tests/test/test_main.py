@@ -26,5 +26,7 @@ class TestMain(TestBase):
         main.decode = mock_decode
 
         assert main.main(options) == 0
+        options.task_toml = self.fixture('empty.toml')
+        assert main.main(options) == 0
 
         main.decode = decode

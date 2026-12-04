@@ -32,7 +32,7 @@ def main(options):
         with open(json_file, "wt", encoding="utf8") as out:
             out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
 
-        return 0
+    return 0
 
 
 if __name__ == '__main__':  # pragma: no cover
