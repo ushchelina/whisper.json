@@ -22,11 +22,8 @@ PIP = $(PYTHON) -m pip install
 
 all: tests
 
-xxx:
-	$(PYTHON) $(SOURCE)/main.py build/xxx.mp3 build/xxx.json
-
 json:
-	$(PYTHON) $(SOURCE)/main.py ~/task/xxx.mp3 ~/task/task.json
+	$(PYTHON) $(SOURCE)/main.py fixtures/task.toml
 
 test:
 	$(PTEST) -s $(TESTS)/test/$(T)
