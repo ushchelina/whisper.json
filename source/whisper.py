@@ -69,15 +69,17 @@ def segments_to_json(segments, total_msec, progress, utc_time_start):
     return data
 
 
-def decode(mp3_file, device, language=None):
-    """Return json data for decoded mp3 file."""
-    print("Loading Whisper model...")
-    whisper_model = faster_whisper.WhisperModel(
+def get_model(device):
+    """Return new whisper model."""
+    return faster_whisper.WhisperModel(
       Model.Large,
       device=device,
       compute_type=MTYPES[device]
     )
 
+
+def decode(whisper_model, mp3_file, language):
+    """Return json data for decoded mp3 file."""
     print("Decode {} to wave ...".format(mp3_file))
     waveform = faster_whisper.decode_audio(mp3_file)
 

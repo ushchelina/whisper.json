@@ -18,7 +18,9 @@ class TestWhisper(TestBase):
 
         whisper.faster_whisper = mock_whisper
         whisper.segments_to_json = lambda segments, duration, progress_bar, now: ['xxx']
-        assert whisper.decode(self.fixture('short.mp3'), whisper.Device.Cpu) == ['xxx']
+
+        model = mock_whisper.WhisperModel(whisper.Device.Cpu)
+        assert whisper.decode(model, self.fixture('short.mp3'), 'ru') == ['xxx']
 
         whisper.faster_whisper = faster_whisper
         whisper.segments_to_json = segments_to_json
