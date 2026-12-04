@@ -14,8 +14,7 @@ class TestMain(TestBase):
         import main
 
         options = main.PARSER.parse_args([
-            self.fixture('short.mp3'),
-            self.build('short.json'),
+            self.fixture('task.toml'),
         ])
         decode = main.decode
 
@@ -26,8 +25,6 @@ class TestMain(TestBase):
 
         main.decode = mock_decode
 
-        assert main.main(options) == 0
-        options.language = 'auto'
         assert main.main(options) == 0
 
         main.decode = decode

@@ -1,8 +1,8 @@
 """App main."""
 import os
 import json
-import toml
 import argparse
+import toml
 from whisper import decode, Device
 
 PARSER = argparse.ArgumentParser(description='Voice to json text with Whisper.')
@@ -30,7 +30,7 @@ def main(options):
         print("{}: {} -> {}...".format(lang, mp3_file, json_file))
         json_data = decode(mp3_file, options.device, language=lang)
         with open(json_file, "wt", encoding="utf8") as out:
-           out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
+            out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
 
         return 0
 
