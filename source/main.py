@@ -38,7 +38,7 @@ def main(options):
             out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
 
     sec_done = int(round((datetime.utcnow() - utc_time_start).total_seconds()))
-    print("Done", timedelta(seconds=sec_done))
+    print("\nDone", timedelta(seconds=sec_done))
 
     return 0
 
