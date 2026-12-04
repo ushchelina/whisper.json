@@ -23,7 +23,7 @@ PIP = $(PYTHON) -m pip install
 all: tests
 
 json:
-	$(PYTHON) $(SOURCE)/main.py fixtures/task.toml
+	$(PYTHON) $(SOURCE)/main.py ../task.toml
 
 test:
 	$(PTEST) -s $(TESTS)/test/$(T)
