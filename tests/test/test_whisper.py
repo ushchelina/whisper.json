@@ -9,6 +9,17 @@ from . import TestBase, mock_whisper
 class TestWhisper(TestBase):
     """Module whisper.py."""
 
+    def test_get_model(self):
+        """Check get_model function."""
+        import whisper
+
+        faster_whisper = whisper.faster_whisper
+        whisper.faster_whisper = mock_whisper
+
+        assert whisper.get_model(whisper.Device.Cpu)
+
+        whisper.faster_whisper = faster_whisper
+
     def test_decode(self):
         """Check decode function."""
         import whisper
