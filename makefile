@@ -2,9 +2,9 @@
 # make >debug.log 2>&1
 # git remote prune origin
 ifeq ($(OS),Windows_NT)
-PYTHON = venv/Scripts/python.exe
-PTEST = venv/Scripts/pytest.exe
-COVERAGE = venv/Scripts/coverage.exe
+PYTHON = "venv/Scripts/python.exe"
+PTEST = "venv/Scripts/pytest.exe"
+COVERAGE = "venv/Scripts/coverage.exe"
 else
 PYTHON = ./venv/bin/python
 PTEST = ./venv/bin/pytest
@@ -19,12 +19,11 @@ PYLINT = $(PYTHON) -m pylint
 PYTEST = $(PTEST) --cov=$(SOURCE) --cov-report term:skip-covered
 PIP = $(PYTHON) -m pip install
 
-
 all: tests
 
 json:
-#	$(PYTHON) $(SOURCE)/main.py fixtures/task.toml
-	$(PYTHON) $(SOURCE)/main.py ../task.toml
+	$(PYTHON) $(SOURCE)/main.py fixtures/task.toml
+#	$(PYTHON) $(SOURCE)/main.py ../task.toml
 
 test:
 	$(PTEST) -s $(TESTS)/test/$(T)
