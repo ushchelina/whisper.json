@@ -42,7 +42,7 @@ def as_mp3(media_file, mp3_file):
       media_file,
       "-vn",
       mp3_file,
-    ], check=True)
+    ], check=True, capture_output=True)
 
     return 1
 
