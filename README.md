@@ -11,7 +11,13 @@
 
 - GNU [Unix Utils](http://unxutils.sourceforge.net/) для операций через makefile
 - [Git for Windows](https://git-scm.com/download/win) для доступа к репозитарию исходных кодов.
-- [Python3.10](https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe)
+- [Python3.14](https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe)
+
+Versions
+
+- av-19.0.2.dist-info 3.14 3.13 3.12
+- av-18.1.1.dist-info 3.11 work
+- av-17.1.0.dist-info 3.10 work
 
 ## Установка
 
