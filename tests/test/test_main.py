@@ -46,7 +46,12 @@ class TestMain(TestBase):
 
     def test_as_mp3(self):
         """Check as_mp3 function."""
-        from main import as_mp3
+        import main
 
-        assert as_mp3(self.fixture("short.m4a"), self.build("short_m4a.mp3")) == 1
-        assert as_mp3(self.fixture("short.mp3"), self.build("short_mp3.mp3")) == 0
+        subprocess_run = main.subprocess.run
+        main.subprocess.run = lambda cmd, check=True, capture_output=True: None
+
+        assert main.as_mp3(self.fixture("short.m4a"), self.build("short_m4a.mp3")) == 1
+        assert main.as_mp3(self.fixture("short.mp3"), self.build("short_mp3.mp3")) == 0
+
+        main.subprocess.run = subprocess_run
