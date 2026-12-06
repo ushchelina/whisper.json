@@ -64,7 +64,12 @@ def main(options):
         print("{}: {} -> {}...".format(lang, inp_file, json_file))
         as_mp3(inp_file, mp3_file)
         json_data = decode(whisper_model, mp3_file, lang)
-        os.remove(mp3_file)
+
+        try:
+            os.remove(mp3_file)
+        except FileNotFoundError:
+            pass
+
         with open(json_file, "wt", encoding="utf8") as out:
             out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
 

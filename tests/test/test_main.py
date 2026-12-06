@@ -18,6 +18,7 @@ class TestMain(TestBase):
         ])
         decode = main.decode
         get_model = main.get_model
+        as_mp3 = main.as_mp3
 
         def mock_decode(model, mp3, language):
             """Mock decode function."""
@@ -26,6 +27,7 @@ class TestMain(TestBase):
 
         main.decode = mock_decode
         main.get_model = lambda device: "Whisper model " + device
+        main.as_mp3 = lambda media_file, mp3_file: 0
 
         assert main.main(options) == 0
         options.task_toml = self.fixture('empty.toml')
@@ -33,6 +35,7 @@ class TestMain(TestBase):
 
         main.decode = decode
         main.get_model = get_model
+        main.as_mp3 = as_mp3
 
     def test_is_mp3(self):
         """Check is_mp3 function."""
