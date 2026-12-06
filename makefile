@@ -22,7 +22,7 @@ PIP = $(PYTHON) -m pip install
 all: tests
 
 json:
-	$(PYTHON) $(SOURCE)/main.py fixtures/task.toml
+	$(PYTHON) -W ignore::DeprecationWarning $(SOURCE)/main.py fixtures/task.toml
 
 test:
 	$(PTEST) -s $(TESTS)/test/$(T)
