@@ -33,3 +33,17 @@ class TestMain(TestBase):
 
         main.decode = decode
         main.get_model = get_model
+
+    def test_is_mp3(self):
+        """Check is_mp3 function."""
+        from main import is_mp3
+
+        assert is_mp3('xxx.mp3')
+        assert not is_mp3('xxx.zzz')
+
+    def test_as_mp3(self):
+        """Check as_mp3 function."""
+        from main import as_mp3
+
+        assert as_mp3(self.fixture("short.m4a"), self.build("short_m4a.mp3")) == 1
+        assert as_mp3(self.fixture("short.mp3"), self.build("short_mp3.mp3")) == 0

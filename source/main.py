@@ -1,6 +1,8 @@
 """App main."""
 import os
+import subprocess
 import json
+import shutil
 import argparse
 from datetime import datetime, timedelta
 import toml
@@ -19,6 +21,32 @@ PARSER.add_argument(
 )
 
 
+def is_mp3(name):
+    """Return True for mp3."""
+    return os.path.splitext(name)[1].lower() == ".mp3"
+
+
+def as_mp3(media_file, mp3_file):
+    """Create mp3 from given media.
+
+    ffmpeg -i media_file -vn media.mp3
+    """
+    if is_mp3(media_file):
+        shutil.copyfile(media_file, mp3_file)
+        return 0
+
+    subprocess.run([
+      "ffmpeg",
+      "-y",
+      "-i",
+      media_file,
+      "-vn",
+      mp3_file,
+    ], check=True)
+
+    return 1
+
+
 def main(options):
     """Entry point."""
     utc_time_start = datetime.utcnow()
@@ -29,11 +57,14 @@ def main(options):
     print("Loading Whisper model...")
     whisper_model = get_model(options.device)
 
-    for name, lang in task["files"]:
+    for name, lang, _, _ in task["files"]:
         json_file = os.path.join(task["json"], os.path.splitext(name)[0] + '.json')
-        mp3_file = os.path.join(task["mp3"], os.path.splitext(name)[0] + '.mp3')
-        print("{}: {} -> {}...".format(lang, mp3_file, json_file))
+        inp_file = os.path.join(task["inbound"], name)
+        mp3_file = os.path.join(task["json"], os.path.splitext(name)[0] + '.mp3')
+        print("{}: {} -> {}...".format(lang, inp_file, json_file))
+        as_mp3(inp_file, mp3_file)
         json_data = decode(whisper_model, mp3_file, lang)
+        os.remove(mp3_file)
         with open(json_file, "wt", encoding="utf8") as out:
             out.write(json.dumps(json_data, indent=4, ensure_ascii=False).encode('utf8').decode())
 

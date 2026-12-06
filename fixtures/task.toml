@@ -3,20 +3,23 @@
 
 # каталог с исходными файлами
 inbound = "fixtures"
-
-# каталог для файлов mp3
-mp3 = "fixtures"
-
 # каталог для сохранения json файлов
 json = "build"
-
+# каталог для файлов srt
+srt = "build"
 # каталог для сохранения rttm файлов
 rttm = "build"
-
 # каталог для сохранения md файлов
 md = "build"
+# каталог с файлами моделей
+models = "../models"
 
 # список файлов для обработки
 files = [
-  ["short.mp3", "ru"],
+  [
+    "short.mp3",  # имя исходного файла в inbound
+    "ru",  # язык записи. пустая строка для автоопределения
+    "-1",  # количество спикеров. -1 для автоопределения
+    "0.5"  # threshold. Adjust between 0.3 and 0.7 if speakers are merged or split too much
+  ]
 ]
